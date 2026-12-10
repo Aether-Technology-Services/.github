@@ -14,7 +14,7 @@ We design and build AI agents that can act on their own, but only inside limits 
 - **Supabase Builder Day entry** (NYC, Dec 2026): link coming.
 
 ### Founder
-**Badrinath Ramamoorthy** ([@revali-2019](https://github.com/revali-2019)): ex-Fanatics (platform engineering behind ~$2B of business), UBS and Lloyds.
+**Badrinath Ramamoorthy** ([@revali-2019](https://github.com/revali-2019)): ex-Fanatics (platform engineering behind ~multi billion $ of business), UBS and Lloyds.
 
 📍 Stamford, CT · [LinkedIn](https://www.linkedin.com/in/bramamoorthy) · rbee.consulting@gmail.com
 
