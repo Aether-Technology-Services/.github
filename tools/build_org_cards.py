@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build the SVG cards for the Aether Technology Services org profile (profile/README.md).
 
-Run:  python3 tools/build_org_cards.py   (writes profile/assets/*.svg)
+Run:  python3 tools/build_org_cards.py   (writes profile/assets/<card>-<STAMP>.svg)
+Cards are drawn dark into tools/.build, then recoloured with PALETTE (see palette_defs.py).
+When a card changes, bump STAMP: GitHub caches images by file name.
 Reuses the card style and the product visuals from Badri's personal profile
 (~/Developer/GitRepository/revali-2019/tools/build_cards.py) so both pages match.
 """
@@ -10,7 +12,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "profile" / "assets"
+PALETTE = "mist"
+STAMP = "mist-1"
+FINAL = ROOT / "profile" / "assets"
+DARK = OUT = ROOT / "tools" / ".build"
 OUT.mkdir(parents=True, exist_ok=True)
 
 _src = Path.home() / "Developer/GitRepository/revali-2019/tools/build_cards.py"
@@ -105,7 +110,7 @@ def founder():
                  f'<text x="{x + 32}" y="77.5" font-size="12.5" font-weight="600" fill="{INK}">{escape(co)}</text>')
         x += pw + 10
     alt = "Founder: Badrinath Ramamoorthy, technology leadership, IT portfolio management, enterprise architecture and platform engineering leader in Stamford, CT; previously UBS, Lloyds Banking Group and Fanatics."
-    (OUT / "founder-v3.svg").write_text(svg(w, h, "".join(b), "", alt))
+    (OUT / "founder.svg").write_text(svg(w, h, "".join(b), "", alt))
 
 
 if __name__ == "__main__":
@@ -118,4 +123,11 @@ if __name__ == "__main__":
         [("100%", "orders checked in code"), ("1 tap", "human approval")], v, c)
     services()
     founder()
-    print("wrote", sorted(p.name for p in OUT.glob("*.svg")))
+    from palette_defs import PALETTES, recolour
+    mapping = PALETTES[PALETTE][2]
+    FINAL.mkdir(parents=True, exist_ok=True)
+    for old in FINAL.glob("*.svg"):
+        old.unlink()
+    for p in sorted(DARK.glob("*.svg")):
+        (FINAL / f"{p.stem}-{STAMP}.svg").write_text(recolour(p.read_text(), mapping))
+    print("wrote", sorted(p.name for p in FINAL.glob("*.svg")))
