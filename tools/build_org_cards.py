@@ -89,11 +89,12 @@ def services():
 
 
 def founder():
-    w, h = 1000, 120
+    w, h = 1000, 140
     b = [f'<rect x="1" y="1" width="998" height="{h - 2}" rx="14" fill="{BG}" stroke="{EDGE}"/>',
          f'<text x="36" y="38" class="mono" font-size="11" fill="{DIM}">FOUNDER</text>',
          f'<text x="36" y="70" font-size="20" font-weight="700" fill="{INK}">Badrinath Ramamoorthy</text>',
-         f'<text x="36" y="96" font-size="13.5" fill="{MUTED}">Platform engineering and architecture leader · Stamford, CT</text>',
+         f'<text x="36" y="96" font-size="13.5" fill="{INK}">IT Portfolio Management · Enterprise Architecture · Platform Engineering</text>',
+         f'<text x="36" y="118" font-size="13" fill="{MUTED}">Stamford, CT</text>',
          f'<text x="560" y="38" class="mono" font-size="11" fill="{DIM}">PREVIOUSLY</text>']
     x = 560
     for co, logo in [("UBS", "ubs"), ("Lloyds Banking Group", "lloyds"), ("Fanatics", "fanatics")]:
@@ -102,8 +103,8 @@ def founder():
                  + pc.logo_badge(logo, x + 5, 63, 20) +
                  f'<text x="{x + 32}" y="77.5" font-size="12.5" font-weight="600" fill="{INK}">{escape(co)}</text>')
         x += pw + 10
-    alt = "Founder: Badrinath Ramamoorthy, platform engineering and architecture leader in Stamford, CT; previously UBS, Lloyds Banking Group and Fanatics."
-    (OUT / "founder.svg").write_text(svg(w, h, "".join(b), "", alt))
+    alt = "Founder: Badrinath Ramamoorthy, IT portfolio management, enterprise architecture and platform engineering leader in Stamford, CT; previously UBS, Lloyds Banking Group and Fanatics."
+    (OUT / "founder-v2.svg").write_text(svg(w, h, "".join(b), "", alt))
 
 
 if __name__ == "__main__":

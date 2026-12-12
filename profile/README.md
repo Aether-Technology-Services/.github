@@ -9,7 +9,7 @@
 
 <img src="./assets/services.svg" width="100%" alt="What we do: Agent pilots to production; Architecture and platform reviews; Delivery and portfolio leadership.">
 
-<a href="https://github.com/revali-2019"><img src="./assets/founder.svg" width="100%" alt="Founder: Badrinath Ramamoorthy, platform engineering and architecture leader in Stamford, CT; previously UBS, Lloyds Banking Group and Fanatics."></a>
+<a href="https://github.com/revali-2019"><img src="./assets/founder-v2.svg" width="100%" alt="Founder: Badrinath Ramamoorthy, IT portfolio management, enterprise architecture and platform engineering leader in Stamford, CT; previously UBS, Lloyds Banking Group and Fanatics."></a>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/bramamoorthy"><b>LinkedIn</b></a>
