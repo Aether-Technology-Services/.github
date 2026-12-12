@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE = "mist"
-STAMP = "mist-1"
+STAMP = "mist-2"
 FINAL = ROOT / "profile" / "assets"
 DARK = OUT = ROOT / "tools" / ".build"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -46,7 +46,7 @@ def banner():
         y = 214 + i * 30
         b.append(f'<circle cx="48" cy="{y - 4}" r="4" fill="{c}"/>'
                  f'<text x="62" y="{y + 1}" font-size="14.5" fill="{INK}">{escape(t)}</text>')
-    b.append(f'<text x="40" y="306" font-size="12.5" fill="{DIM}">Two decades of high-availability platforms in banking and global commerce, applied to letting software agents do real work safely.</text>')
+    b.append(f'<text x="40" y="306" font-size="12.5" fill="{DIM}">20+ years of high-availability platforms in banking and global commerce, applied to letting software agents do real work safely.</text>')
     # right: agent -> guardrail -> human -> log pipeline
     b.append(f'<line x1="560" y1="60" x2="560" y2="270" stroke="{EDGE}"/>')
     steps = [("AGENT", "proposes an action", VIOLET, 96),
@@ -74,7 +74,7 @@ def services():
              "limits in code · approvals · audit log"),
             ("02", "Architecture & platform reviews", BLUE,
              ["Integration, resilience and cloud", "modernization for platforms", "that can't go down."],
-             "written review · risk list · 90-day plan"),
+             "written review · risk list · action plan"),
             ("03", "Delivery & portfolio leadership", AMBER,
              ["Interim and fractional leadership", "for programs that need to land,", "in banking and commerce."],
              "one portfolio view · weekly status")]
@@ -117,10 +117,10 @@ if __name__ == "__main__":
     banner()
     v, c = pc.v_diary(); pc.card("case-diary", 1, "award", "Hackathon Diary",
         ["Your hackathon, replayed as your portfolio. Built live with Claude", "Code on Supabase: Auth, Postgres + RLS, Realtime, Storage."],
-        [("90 min", "to ship"), ("18", "commits")], v, c)
+        [("Solo", "built live on the day"), ("Live", "try it now")], v, c)
     v, c = pc.v_guard(); pc.card("case-guardrails", 2, "hack", "Earned Authority",
         ["Agents trade paper money, but plain code checks every order", "and anything big waits for a human to approve with Face ID."],
-        [("100%", "orders checked in code"), ("1 tap", "human approval")], v, c)
+        [("Every", "order checked in code"), ("One tap", "human approval")], v, c)
     services()
     founder()
     from palette_defs import PALETTES, recolour
